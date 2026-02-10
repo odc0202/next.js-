@@ -1,8 +1,7 @@
-
-import Link from "next/link";
-import { useState } from "react";
-import * as styles from "@/styles/Home.css"
-
+import Link from 'next/link';
+import { useState } from 'react';
+import * as styles from '@/styles/home.css';
+import SearchLayout from "@/layouts/SearchLayout";
 
 
 export default function Home() {
@@ -10,7 +9,7 @@ export default function Home() {
 
   const fetchRecommendation = async () => {
     try {
-      const res = await fetch("/api/recommend");
+      const res = await fetch('/api/recommend');
       const data = await res.json();
       setRecommendation(data);
     } catch (e) {
@@ -27,9 +26,7 @@ export default function Home() {
       </button>
 
       {recommendation && (
-        <div className={styles.result}>
-          {recommendation.title}
-        </div>
+        <div className={styles.result}>{recommendation.title}</div>
       )}
 
       <div className={styles.searchLink}>
@@ -38,3 +35,6 @@ export default function Home() {
     </div>
   );
 }
+Home.getLayout = (page) => {
+  return <SearchLayout>{page}</SearchLayout>;
+};
